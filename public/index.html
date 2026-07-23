@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transcript — ChatGPT link to PDF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ECEEF2; --paper-2:#E2E5EC; --ink:#15171C; --ink-soft:#4A4F5C;
+    --line:#C9CCD6; --blue:#2946C4; --red:#C1443C; --white:#FBFBFC;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    background-image:linear-gradient(var(--paper-2) 1px, transparent 1px);
+    background-size:100% 32px;
+    color:var(--ink); font-family:'Inter',sans-serif;
+    min-height:100vh; display:flex; justify-content:center;
+    padding:56px 20px 100px;
+  }
+  .wrap{ width:100%; max-width:680px; }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--ink-soft);
+    display:flex; align-items:center; gap:10px; margin-bottom:14px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block;}
+  h1{
+    font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:clamp(28px,5vw,42px);
+    line-height:1.1; margin:0 0 10px; letter-spacing:-0.01em;
+  }
+  h1 span{color:var(--blue);}
+  .sub{ font-size:15px; color:var(--ink-soft); max-width:52ch; line-height:1.55; margin-bottom:36px; }
+  .card{
+    background:var(--white); border:1px solid var(--line); border-radius:2px;
+    box-shadow:0 1px 0 var(--line), 0 18px 40px -28px rgba(21,23,28,.35);
+    padding:28px; position:relative;
+  }
+  .card::before{
+    content:""; position:absolute; left:0; right:0; top:-1px; height:3px;
+    background:repeating-linear-gradient(90deg, var(--ink) 0 10px, transparent 10px 18px);
+    opacity:.12;
+  }
+  label{
+    display:block; font-family:'IBM Plex Mono',monospace; font-size:11px;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px;
+  }
+  .input-row{ display:flex; gap:10px; }
+  input[type=text]{
+    width:100%; font-family:'IBM Plex Mono',monospace; font-size:13.5px;
+    padding:12px 14px; border:1px solid var(--line); border-radius:2px;
+    background:var(--paper); color:var(--ink); outline:none;
+  }
+  input[type=text]:focus{ border-color:var(--blue); background:var(--white); }
+  button{
+    font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:13px;
+    letter-spacing:.03em; text-transform:uppercase; border:none; border-radius:2px;
+    padding:12px 20px; cursor:pointer; white-space:nowrap;
+  }
+  .btn-primary{ background:var(--ink); color:var(--white); }
+  .btn-primary:disabled{ background:#9AA0AE; cursor:default; }
+  .btn-primary:hover:not(:disabled){ background:var(--blue); }
+  .status{
+    margin-top:18px; font-family:'IBM Plex Mono',monospace; font-size:12.5px;
+    padding:10px 12px; border-left:3px solid var(--line); color:var(--ink-soft); display:none;
+  }
+  .status.show{ display:block; }
+  .status.err{ border-color:var(--red); color:var(--red); }
+  .status.ok{ border-color:var(--blue); color:var(--ink); }
+  .preview{ margin-top:36px; display:none; }
+  .preview.show{ display:block; }
+  .preview-head{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px; }
+  .preview-title{ font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); }
+  .preview-count{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-soft); }
+  .receipt{
+    background:var(--white); border:1px solid var(--line); max-height:420px;
+    overflow-y:auto; padding:8px 0; position:relative;
+    mask-image:linear-gradient(to bottom, black 0%, black 92%, transparent 100%);
+  }
+  .msg{ padding:14px 22px; border-bottom:1px dashed var(--line); }
+  .msg:last-child{ border-bottom:none; }
+  .msg .role{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.12em;
+    text-transform:uppercase; margin-bottom:6px; font-weight:600;
+  }
+  .msg.user .role{ color:var(--blue); }
+  .msg.assistant .role{ color:var(--red); }
+  .msg .text{
+    font-size:13.5px; line-height:1.55; color:var(--ink); white-space:pre-wrap;
+    max-height:120px; overflow:hidden;
+  }
+  .download-row{ margin-top:22px; display:flex; align-items:center; gap:14px; }
+  footer{
+    max-width:680px; margin:44px auto 0; font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px; color:var(--ink-soft); line-height:1.6; text-align:center;
+  }
+  .spinner{
+    width:13px; height:13px; border:2px solid rgba(255,255,255,.35); border-top-color:#fff;
+    border-radius:50%; display:inline-block; vertical-align:-2px; margin-right:8px;
+    animation:spin .7s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow"><span class="dot"></span> chat.export / v2 · server-rendered</div>
+  <h1>Turn a shared<br><span>ChatGPT link</span> into a PDF.</h1>
+  <div class="sub">Paste a public <code>chatgpt.com/share/…</code> link. The server opens it in a real browser, waits for it to fully render, then hands you back a clean transcript.</div>
+
+  <div class="card">
+    <label for="url">Share link</label>
+    <div class="input-row">
+      <input type="text" id="url" placeholder="https://chatgpt.com/share/…" autocomplete="off" spellcheck="false">
+      <button class="btn-primary" id="go">Fetch</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <div class="preview" id="preview">
+    <div class="preview-head">
+      <div class="preview-title">Extracted transcript</div>
+      <div class="preview-count" id="count"></div>
+    </div>
+    <div class="receipt" id="receipt"></div>
+    <div class="download-row">
+      <button class="btn-primary" id="download">Download PDF</button>
+    </div>
+  </div>
+
+  <footer>
+    Runs a real headless browser server-side to render the page, so it works<br>
+    the same way the link works in your own browser. Nothing is stored after the request finishes.
+  </footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let pdfBase64 = null;
+let currentTitle = 'chatgpt-conversation';
+
+function setStatus(msg, kind){
+  const el = $('status');
+  el.textContent = msg;
+  el.className = 'status show' + (kind ? ' ' + kind : '');
+}
+
+function renderPreview(messages){
+  const receipt = $('receipt');
+  receipt.innerHTML = '';
+  messages.forEach(m => {
+    const div = document.createElement('div');
+    div.className = 'msg ' + m.role;
+    const role = document.createElement('div');
+    role.className = 'role';
+    role.textContent = m.role === 'user' ? 'You' : 'ChatGPT';
+    const text = document.createElement('div');
+    text.className = 'text';
+    text.textContent = m.text;
+    div.appendChild(role); div.appendChild(text);
+    receipt.appendChild(div);
+  });
+  $('count').textContent = messages.length + ' messages';
+  $('preview').classList.add('show');
+}
+
+async function handleUrl(){
+  const url = $('url').value.trim();
+  if (!url){ setStatus('Paste a chatgpt.com/share/… link first.', 'err'); return; }
+
+  const btn = $('go');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Rendering…';
+  setStatus('Opening the page in a real browser — this can take a few seconds…');
+
+  try {
+    const res = await fetch('/api/convert', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+
+    pdfBase64 = data.pdfBase64;
+    currentTitle = (data.title || 'chatgpt-conversation')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'chatgpt-conversation';
+
+    setStatus('Found ' + data.messages.length + ' messages.', 'ok');
+    renderPreview(data.messages);
+  } catch(e){
+    setStatus(e.message, 'err');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Fetch';
+  }
+}
+
+$('go').addEventListener('click', handleUrl);
+$('url').addEventListener('keydown', e => { if (e.key === 'Enter') handleUrl(); });
+
+$('download').addEventListener('click', () => {
+  if (!pdfBase64) return;
+  const bytes = atob(pdfBase64);
+  const arr = new Uint8Array(bytes.length);
+  for (let i = 0; i < bytes.length; i++) arr[i] = bytes.charCodeAt(i);
+  const blob = new Blob([arr], { type: 'application/pdf' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = currentTitle + '.pdf';
+  link.click();
+  URL.revokeObjectURL(link.href);
+});
+</script>
+</body>
+</html>
